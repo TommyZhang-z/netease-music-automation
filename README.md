@@ -110,16 +110,32 @@ curl http://127.0.0.1:9222/json/version
 
 ## 5. Run Downloads 🎵
 
-Download the first song:
+The command format is:
+
+```bash
+npm run start -- <count>
+```
+
+The `--` passes the value after it into the downloader script. The `<count>` value controls how many songs to download from the top of the playlist.
+
+Download only the first song:
 
 ```bash
 npm run start -- 1
 ```
 
+This is the safest test run. It clicks row 1, captures that song's media URL, downloads one audio file, then exits.
+
 Download the first 10 songs:
 
 ```bash
 npm run start -- 10
+```
+
+This clicks rows 1 through 10 one by one. You can use any positive number here:
+
+```bash
+npm run start -- 25
 ```
 
 Download the whole playlist:
@@ -128,7 +144,9 @@ Download the whole playlist:
 npm run start -- all
 ```
 
-The script downloads sequentially. This is intentional: NetEase generates signed media URLs as each song starts playing.
+This downloads every row found in the playlist table. For the current playlist, that means all 343 songs.
+
+The script downloads sequentially. This is intentional: NetEase generates signed media URLs as each song starts playing. Each song can retry up to 3 times before the script records an error and moves to the next song.
 
 ## 6. Check Output 📁
 
